@@ -1,0 +1,3 @@
+- insert:
+    - id: raw2img
+      name: dsh-raw2img

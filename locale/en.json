@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RAW image previews",
+    "description": "Converts camera RAW files (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF, SRW, X3F) into PNG previews for the model. Registers the raw_to_png tool, which reads the camera's embedded JPEG preview, corrects its orientation, and downscales it; when a file has no preview, an optional dcraw-compatible decoder can be configured. Installation adds the tool only: the chat transcript shows the generic tool card, and a dedicated thumbnail card is not part of this version."
+  }
+}

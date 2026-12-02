@@ -1,0 +1,50 @@
+{
+  "name": "dsh-raw2img",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeepSeek Harness bundle that turns camera RAW files into model-readable PNG previews.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json",
+    "gate": "tsx scripts/run-gates.ts",
+    "gate:quick": "tsx scripts/run-gates.ts --quick",
+    "smoke": "tsx scripts/smoke.ts",
+    "check": "npm run typecheck && npm run gate && npm run test:coverage"
+  },
+  "dependencies": {
+    "fast-png": "^8.0.0",
+    "jpeg-js": "^0.4.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0",
+    "@types/node": "^22.19.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
