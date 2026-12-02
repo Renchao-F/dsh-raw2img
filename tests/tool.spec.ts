@@ -3,6 +3,7 @@ import { DEFAULT_CONFIG, resolveConfig } from '../src/config.js'
 import { apply } from '../src/index.js'
 import { createRawToPngDefinition, formatEnvelope, registerRawToPngTool } from '../src/tool.js'
 import { Raw2ImgError } from '../src/core/errors.js'
+import type { RawToPngValue } from '../types/plugin.js'
 import { makeJpeg, makeTiffWithPreview } from './helpers/fixtures.ts'
 import { createFakeHarness } from './helpers/fake-context.ts'
 
@@ -82,6 +83,15 @@ describe('raw_to_png', () => {
     expect(formatEnvelope(value)).toContain('<path>shot.CR2</path>')
     expect(formatEnvelope(value)).toContain('embedded')
     expect(tool.output.presentationMeta?.({ file_path: 'shot.CR2' }, value)).toEqual({ path: 'shot.CR2' })
+  })
+
+  it('names the stored media type in the envelope', () => {
+    const value: RawToPngValue = {
+      path: 'shot.CR2',
+      image: { attachmentId: 'sha256:x', mediaType: 'image/webp', bytes: 10, width: 2, height: 2 },
+      preview: { source: 'embedded', width: 4, height: 3 },
+    }
+    expect(formatEnvelope(value)).toContain('image/webp RAW preview')
   })
 
   it('refuses a text-only route before reading the file', async () => {

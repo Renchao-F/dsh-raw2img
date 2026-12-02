@@ -26,7 +26,7 @@ export function formatEnvelope(value) {
   return `<path>${value.path}</path>
 <type>image</type>
 <content>
-image/png RAW preview, ${value.image.width}x${value.image.height} px, ${value.image.bytes} bytes (source: ${value.preview.source} ${value.preview.width}x${value.preview.height} px)
+${value.image.mediaType} RAW preview, ${value.image.width}x${value.image.height} px, ${value.image.bytes} bytes (source: ${value.preview.source} ${value.preview.width}x${value.preview.height} px)
 </content>`
 }
 
