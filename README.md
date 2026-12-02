@@ -85,3 +85,7 @@ npm run smoke -- "D:\photos\IMG_0001.CR2"   # 用真实 RAW 验证解码，不�
 ```
 
 规则与设计：`AGENTS.md`、[架构](docs/architecture.md)、[agent-native 设计规则](docs/design/agent-native-repo-rules.md)。
+
+## 许可证
+
+本项目以 [MIT](LICENSE) 许可发布，© 2026 Renchao-F。
