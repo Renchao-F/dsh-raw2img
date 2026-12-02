@@ -4,6 +4,7 @@
  * @module dsh-raw2img/scripts/gates/plugin-manifest
  */
 
+import { spawnSync } from 'node:child_process'
 import { statSync } from 'node:fs'
 import { parse as parseYaml } from 'yaml'
 import type { Gate } from '../run-gates.ts'
@@ -76,7 +77,7 @@ function run(): void {
     if (!files.includes(required)) problems.push(`package.json files is missing "${required}"`)
   }
 
-  const dsh = manifest.dsh as { bundle?: { patch?: unknown } } | undefined
+  const dsh = manifest.dsh as { bundle?: { patch?: unknown }, client?: { platform?: unknown } } | undefined
   const patch = dsh?.bundle?.patch
   if (typeof patch !== 'string') {
     problems.push('package.json dsh.bundle.patch is missing')
@@ -94,6 +95,37 @@ function run(): void {
         const row = rows[0] as { id?: unknown, name?: unknown }
         if (typeof row.id !== 'string' || row.id.length === 0) problems.push(`${patch} row is missing an id`)
         if (row.name !== manifest.name) problems.push(`${patch} row name "${String(row.name)}" must equal the package name`)
+      }
+    }
+  }
+
+  const client = dsh?.client
+  if (client !== undefined) {
+    if (typeof client !== 'object' || client === null) {
+      problems.push('dsh.client must be an object')
+    } else if (client.platform !== 'web') {
+      problems.push('dsh.client.platform must be "web"')
+    }
+    const clientExport = exportTarget(manifest.exports, './client')
+    if (clientExport === undefined) {
+      problems.push('package.json exports is missing "./client"')
+    } else if (!pathExists(clientExport)) {
+      problems.push(`package.json exports "./client" points at missing file ${clientExport}`)
+    } else {
+      if (!files.includes('client.js')) problems.push('package.json files is missing "client.js"')
+      const clientText = readText(clientExport)
+      if (!clientText.includes('__ModuleLoader__.load')) {
+        problems.push(`${clientExport} must register through window.__ModuleLoader__.load`)
+      }
+      if (!clientText.includes("key: 'raw_to_png'")) {
+        problems.push(`${clientExport} must key tool.call.toolview by raw_to_png`)
+      }
+      if (clientText.includes("'tool.call.images'")) {
+        problems.push(`${clientExport} must not declare the read_image-owned tool.call.images slot`)
+      }
+      const syntax = spawnSync(process.execPath, ['--check', at(clientExport)], { encoding: 'utf8' })
+      if (syntax.status !== 0) {
+        problems.push(`${clientExport} has a syntax error: ${(syntax.stderr ?? '').trim()}`)
       }
     }
   }

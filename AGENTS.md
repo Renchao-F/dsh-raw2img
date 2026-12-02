@@ -24,6 +24,7 @@ npm run check             # typecheck + gate + coverage; run before claiming don
 - `src/raw2img.js` — path resolution, decode, byte-budget encode, attachment commit.
 - `src/route.js` — refuses text-only routes before any file or attachment work.
 - `src/config.js` — schemastery `Config` and the standalone validator.
+- `client.js` — browser half: the `raw_to_png` preview card loaded by the ModuleLoader; no build step.
 - `src/core/` — pure decoders: container sniffing, TIFF/EXIF walking, JPEG scanning, transforms, PNG, PPM, typed errors.
 - `tests/` — `*.spec.ts` beside the behavior they pin; `tests/helpers/` builds synthetic fixtures, so CI needs no camera files.
 - `scripts/gates/` — one module per rule; `scripts/run-gates.ts` validates and orders them.
@@ -38,6 +39,7 @@ npm run check             # typecheck + gate + coverage; run before claiming don
 - **Tests describe behavior** and live in `tests/**/*.spec.ts`. Build inputs with `tests/helpers/fixtures.ts`; never commit camera files.
 - **No hardcoded tunables.** Deployment-varying choices are validated fields in `src/config.js`, changeable from `cordis.yml`; protocol constants (JPEG markers, PNG chunks) stay in the decoders.
 - **Runtime dependencies stay pure JavaScript.** The allowlist lives in the plugin-manifest gate; native addons and Electron-ABI modules are rejected. The optional external decoder is a subprocess, never a linked library.
+- **Client code stays build-free.** `client.js` is plain JS loaded by `window.__ModuleLoader__`; never install a second React or add JSX/bundler steps, and route card copy through the `raw2img` locale namespace.
 - **Failure codes are API.** Extend `RAW2IMG_ERROR_CODES`; never reuse a code for a new meaning. Every message names the file and the remedy, because the model only sees `Error: <message>`.
 - **No build artifacts.** The shipped code is `src/**/*.js`; do not add `lib/`, `dist/`, or a bundler.
 - **No profile writes.** Installation belongs to `plugin_manager`; this repository never edits a profile's `package.json`, `cordis.patch.yml`, or `node_modules`.

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "RAW 图像预览",
-    "description": "把相机 RAW 文件（CR2、CR3、NEF、ARW、DNG、RAF、ORF、RW2、PEF、SRW、X3F）转成模型可读的 PNG 预览。注册 raw_to_png 工具：优先读取相机内嵌的 JPEG 预览，校正方向后缩放；文件没有内嵌预览时，可配置 dcraw 兼容解码器兜底。安装后只新增工具，聊天里显示通用工具卡片；专属缩略图卡片不在本版本内。"
+    "description": "把相机 RAW 文件（CR2、CR3、NEF、ARW、DNG、RAF、ORF、RW2、PEF、SRW、X3F）转成模型可读的 PNG 预览。注册 raw_to_png 工具：优先读取相机内嵌的 JPEG 预览，校正方向后缩放；文件没有内嵌预览时，可配置 dcraw 兼容解码器兜底。聊天里显示预览卡片，包含缩略图、文件名、输出尺寸与字节数；只读取 RAW，不修改原文件。"
   }
 }
