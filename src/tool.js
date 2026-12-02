@@ -41,46 +41,54 @@ export function createRawToPngDefinition(ctx, config) {
     name: 'raw_to_png',
     description: 'Convert a camera RAW file (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF, SRW, X3F) to a PNG preview and return the image itself. '
       + 'Reads the camera\'s embedded JPEG preview when present and downscales it to a 2048 px long edge by default; a configured dcraw-compatible decoder handles files without one.',
+    // Authored as the registry's wire JSON Schema: `required` is an array of
+    // property names. The author DSL's per-property `required: true` annotation
+    // only exists before defineTool compiles it, and the registry rejects it here.
     parameters: {
-      file_path: {
-        type: 'string',
-        required: true,
-        description: 'Path to a camera RAW file, resolved by the filesystem backend.',
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        file_path: {
+          type: 'string',
+          description: 'Path to a camera RAW file, resolved by the filesystem backend.',
+        },
+        max_edge: {
+          type: 'integer',
+          description: 'Long-edge pixel cap for the returned preview. Defaults to the plugin maximum.',
+        },
       },
-      max_edge: {
-        type: 'integer',
-        description: 'Long-edge pixel cap for the returned preview. Defaults to the plugin maximum.',
-      },
+      required: ['file_path'],
     },
     output: {
       schema: {
         type: 'object',
         additionalProperties: false,
         properties: {
-          path: { type: 'string', required: true, description: 'Process path of the source RAW file.' },
+          path: { type: 'string', description: 'Process path of the source RAW file.' },
           image: {
             type: 'object',
             additionalProperties: false,
-            required: true,
             properties: {
-              attachmentId: { type: 'string', required: true },
-              mediaType: { type: 'string', required: true },
-              bytes: { type: 'integer', required: true },
-              width: { type: 'integer', required: true },
-              height: { type: 'integer', required: true },
+              attachmentId: { type: 'string' },
+              mediaType: { type: 'string' },
+              bytes: { type: 'integer' },
+              width: { type: 'integer' },
+              height: { type: 'integer' },
             },
+            required: ['attachmentId', 'mediaType', 'bytes', 'width', 'height'],
           },
           preview: {
             type: 'object',
             additionalProperties: false,
-            required: true,
             properties: {
-              source: { type: 'string', required: true },
-              width: { type: 'integer', required: true },
-              height: { type: 'integer', required: true },
+              source: { type: 'string' },
+              width: { type: 'integer' },
+              height: { type: 'integer' },
             },
+            required: ['source', 'width', 'height'],
           },
         },
+        required: ['path', 'image', 'preview'],
       },
       render: (_args, value) => [
         { type: 'text', text: formatEnvelope(value) },

@@ -14,6 +14,7 @@ import { exportJsdocGate } from './gates/export-jsdoc.ts'
 import { localeParityGate } from './gates/locale-parity.ts'
 import { pluginManifestGate } from './gates/plugin-manifest.ts'
 import { toolchainGate } from './gates/toolchain.ts'
+import { toolSchemaGate } from './gates/tool-schema.ts'
 import { GateFailure } from './gates/shared.ts'
 
 /** One executable repository gate. */
@@ -36,6 +37,7 @@ export const gates: readonly Gate[] = [
   toolchainGate,
   agentInstructionsGate,
   pluginManifestGate,
+  toolSchemaGate,
   localeParityGate,
   agentNotesGate,
   exportJsdocGate,

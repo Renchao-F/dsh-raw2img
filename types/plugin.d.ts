@@ -185,11 +185,11 @@ export interface ToolDefinition {
   name: string
   /** Model-facing description. */
   description: string
-  /** Parameter declarations. */
-  parameters: Record<string, ParameterSpec>
+  /** Wire JSON Schema for the implicit parameter object. */
+  parameters: Record<string, unknown>
   /** Canonical output declaration and renderers. */
   output: {
-    /** Author-facing schema DSL compiled by the registry. */
+    /** Wire JSON Schema for the canonical value. */
     schema: Record<string, unknown>
     /**
      * Render the canonical value as model-facing content.

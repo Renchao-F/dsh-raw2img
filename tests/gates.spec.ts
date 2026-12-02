@@ -4,6 +4,7 @@ import { flattenLocale, isSentenceCaseTitle } from '../scripts/gates/locale-pari
 import { noteProblems, sectionNames } from '../scripts/gates/agent-notes.ts'
 import { exportJsdocProblems } from '../scripts/gates/export-jsdoc.ts'
 import { peerProblems } from '../scripts/gates/toolchain.ts'
+import { schemaProblems } from '../scripts/gates/tool-schema.ts'
 import { graphProblems, orderGates, type Gate } from '../scripts/run-gates.ts'
 
 /**
@@ -104,6 +105,31 @@ describe('toolchain peers', () => {
     ], (name) => name === 'vm')
     expect(problems).toHaveLength(1)
     expect(problems[0]).toContain('"vite"')
+  })
+})
+
+describe('tool schema', () => {
+  it('rejects the author-DSL required marker', () => {
+    const problems = schemaProblems({
+      type: 'object',
+      additionalProperties: false,
+      properties: { file_path: { type: 'string', required: true } },
+    })
+    expect(problems.some((problem) => problem.includes('required'))).toBe(true)
+  })
+
+  it('accepts wire JSON Schema', () => {
+    expect(schemaProblems({
+      type: 'object',
+      additionalProperties: false,
+      properties: { file_path: { type: 'string' } },
+      required: ['file_path'],
+    })).toEqual([])
+  })
+
+  it('requires additionalProperties on objects', () => {
+    const problems = schemaProblems({ type: 'object', properties: {} })
+    expect(problems.some((problem) => problem.includes('additionalProperties'))).toBe(true)
   })
 })
 

@@ -51,6 +51,8 @@ src/core/            纯函数解码层（无 ctx、无 IO）
 
 输出是对象：`path`（源文件进程路径）、`image`（attachment 引用：`attachmentId`/`mediaType`/`bytes`/`width`/`height`）、`preview`（`source` 为 `embedded` 或 `external`，以及解码前的 `width`/`height`）。`presentationMeta` 只存 `{ path }`，不复制 attachment 引用——content 里的 image block 已是唯一记录。
 
+参数与输出的 schema 是注册表的 **wire JSON Schema**（`required` 是属性名数组）；不要使用 author DSL 的逐属性 `required: true`，注册表会在 `register()` 时拒绝，`tool-schema` gate 专门拦这一类错误。
+
 ### 配置
 
 | 字段 | 默认 | 边界 | 作用 |

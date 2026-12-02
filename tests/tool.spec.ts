@@ -40,11 +40,21 @@ function buildTool(
 }
 
 describe('raw_to_png', () => {
+  it('declares a wire JSON Schema for parameters and output', () => {
+    const harness = createFakeHarness({ bytes: makeTiffWithPreview(makeJpeg(64, 48)) })
+    const tool = buildTool(harness)
+    const parameters = tool.parameters as { required: string[], properties: Record<string, { type: string }> }
+    expect(parameters.required).toEqual(['file_path'])
+    expect(parameters.properties.file_path.type).toBe('string')
+    const output = tool.output.schema as { required: string[], properties: Record<string, unknown> }
+    expect(output.required).toEqual(['path', 'image', 'preview'])
+    expect(tool.parameters).not.toHaveProperty('file_path')
+  })
+
   it('converts an embedded preview into an attachment value', async () => {
     const harness = createFakeHarness({ bytes: makeTiffWithPreview(makeJpeg(64, 48)) })
     const tool = buildTool(harness)
     expect(tool.name).toBe('raw_to_png')
-    expect(tool.parameters.file_path.required).toBe(true)
     const value = await tool.execute({ file_path: 'shot.CR2' }, execution)
     expect(value.path).toBe('shot.CR2')
     expect(value.image.mediaType).toBe('image/png')
