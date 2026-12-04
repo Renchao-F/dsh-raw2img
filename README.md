@@ -2,6 +2,12 @@
 
 把相机 RAW 文件转成 DeepSeek Harness（DSH）能直接理解的 PNG 预览。插件注册一个 `raw_to_png` 工具；模型调用后拿到原生图片（image content block），不需要再调 `read_image`。
 
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## 能力
 
 - TIFF 系 RAW（CR2、NEF、NRW、ARW、DNG、ORF、RW2、PEF、SRW、3FR、ERF、KDC、MRW、MOS）的**内嵌 JPEG 预览**。
@@ -13,7 +19,13 @@
 
 不做：去马赛克、镜头校正、色彩管理（输出是相机预览的缩放版）；不落盘 PNG（以 attachment 进入会话）。
 
+
 ## 安装
+
+```sh
+# 源码安装（当前未发布 NPM 包）
+dsh plugin --profile web add github:Renchao-F/dsh-raw2img
+```
 
 在 DSH 里安装本地 bundle：
 

@@ -1,7 +1,6 @@
 {
   "name": "dsh-raw2img",
   "version": "0.1.0",
-  "private": true,
   "description": "DeepSeek Harness bundle that turns camera RAW files into model-readable PNG previews.",
   "license": "MIT",
   "type": "module",
